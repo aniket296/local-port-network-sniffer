@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import socket
 import struct
+import tkinter as tk
 from typing import Optional
 
 import pytest
@@ -148,3 +149,32 @@ def make_socket_connection(
 def socket_factory():
     """Return the SocketConnection factory helper."""
     return make_socket_connection
+
+
+@pytest.fixture(scope="session")
+def tk_root():
+    """Single hidden Tk interpreter for the test session to avoid Windows Tk re-init bugs."""
+    root = tk.Tk()
+    root.withdraw()
+    try:
+        yield root
+    finally:
+        try:
+            root.destroy()
+        except tk.TclError:
+            pass
+
+
+@pytest.fixture
+def tk_window(tk_root: tk.Tk):
+    """Isolated withdrawn Toplevel window destroyed cleanly after each test."""
+    win = tk.Toplevel(tk_root)
+    win.withdraw()
+    try:
+        yield win
+    finally:
+        try:
+            if win.winfo_exists():
+                win.destroy()
+        except tk.TclError:
+            pass
