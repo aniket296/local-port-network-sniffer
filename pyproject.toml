@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-port-network-sniffer"
+version = "1.0.0"
+description = "100% offline Windows 10/11 desktop network diagnostics, raw socket packet sniffer, PID-to-port monitor, and socket leak detector."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Local Port & Network Traffic Sniffer Contributors" }
+]
+dependencies = [
+    "psutil>=6.0.0",
+    "Pillow>=10.0.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+local-port-sniffer = "src.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
